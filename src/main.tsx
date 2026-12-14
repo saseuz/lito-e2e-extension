@@ -22,6 +22,9 @@ function App() {
     ? { kind: 'error', message: 'Select a word or short phrase (up to 255 characters).' }
     : { kind: 'idle' });
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
+  useEffect(() => {
     if (selectedWord && !invalidSelection) void lookup(selectedWord);
   }, []);
   function submit(event: FormEvent) {

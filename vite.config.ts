@@ -17,21 +17,27 @@ export default defineConfig(({ mode }) => {
     plugins: [tailwindcss(), {
       name: 'extension-manifest',
       generateBundle() {
-        this.emitFile({ type: 'asset', fileName: 'manifest.json', source: JSON.stringify({
-          manifest_version: 3, name: 'Lito Dictionary', version: '0.1.0',
-          description: 'Look up English words through Lito with Merriam-Webster definitions.',
-          icons: { '16': 'branding/lito-dictionary-icon.png', '32': 'branding/lito-dictionary-icon.png', '48': 'branding/lito-dictionary-icon.png', '128': 'branding/lito-dictionary-icon.png' },
-          action: { default_popup: 'index.html', default_title: 'Lito Dictionary', default_icon: { '16': 'branding/lito-dictionary-icon.png', '32': 'branding/lito-dictionary-icon.png' } },
-          permissions: ['contextMenus'],
-          background: browser === 'firefox' ? { scripts: ['background.js'] } : { service_worker: 'background.js' },
-          ...(browser === 'firefox' ? { browser_specific_settings: { gecko: {
-            id: 'lito-dictionary@saseuz', strict_min_version: '140.0',
-            data_collection_permissions: { required: ['searchTerms', 'websiteContent'] },
-          } } } : {}),
-          ...(browser === 'safari' ? { browser_specific_settings: { safari: { strict_min_version: '18.0' } } } : {}),
-          host_permissions: [`${url.protocol}//${url.hostname}/*`],
-          content_security_policy: { extension_pages: `script-src 'self'; object-src 'self'; connect-src ${url.origin};` },
-        }, null, 2) });
+        this.emitFile({
+          type: 'asset', fileName: 'manifest.json', source: JSON.stringify({
+            manifest_version: 3, name: 'Lito Dictionary', version: '0.1.1',
+            description: 'Look up English words through Lito with Merriam-Webster definitions.',
+            icons: { '16': 'branding/lito-dictionary-icon.png', '32': 'branding/lito-dictionary-icon.png', '48': 'branding/lito-dictionary-icon.png', '128': 'branding/lito-dictionary-icon.png' },
+            action: { default_popup: 'index.html', default_title: 'Lito Dictionary', default_icon: { '16': 'branding/lito-dictionary-icon.png', '32': 'branding/lito-dictionary-icon.png' } },
+            permissions: ['contextMenus'],
+            background: browser === 'firefox' ? { scripts: ['background.js'] } : { service_worker: 'background.js' },
+            ...(browser === 'firefox' ? {
+              browser_specific_settings: {
+                gecko: {
+                  id: 'lito-dictionary@saseuz', strict_min_version: '140.0',
+                  data_collection_permissions: { required: ['searchTerms', 'websiteContent'] },
+                }
+              }
+            } : {}),
+            ...(browser === 'safari' ? { browser_specific_settings: { safari: { strict_min_version: '18.0' } } } : {}),
+            host_permissions: [`${url.protocol}//${url.hostname}/*`],
+            content_security_policy: { extension_pages: `script-src 'self'; object-src 'self'; connect-src ${url.origin};` },
+          }, null, 2)
+        });
       },
     }],
   };
